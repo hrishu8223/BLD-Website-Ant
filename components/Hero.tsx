@@ -11,12 +11,13 @@ import {
   Zap,
   Rocket,
 } from "lucide-react";
+import Fast3DRobot from "./Fast3DRobot";
 
 const Hero: React.FC = () => {
   const [showModal, setShowModal] = useState(false);
 
   return (
-    <section className="relative pt-20 md:pt-28 pb-20 min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-blue-50 via-white to-purple-50">
+    <section className="relative pt-20 md:pt-28 pb-20 min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-blue-50 via-white to-purple-50" style={{ scrollMarginTop: "80px" }}>
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob"></div>
@@ -75,16 +76,21 @@ const Hero: React.FC = () => {
           
           </div>
 
-          {/* Right Side - Feature Cards */}
-          <div className="hidden lg:block relative">
-            <div className="grid grid-cols-2 gap-6">
+          {/* Right Side - Feature Cards & ZooRobot */}
+          <div className="hidden lg:flex items-center gap-8 relative">
+            {/* Custom 3D High-Speed Running Robot */}
+            <div className="absolute top-[-50px] right-[-30px] w-40 h-40 z-50">
+              <Fast3DRobot />
+            </div>
+
+            <div className="grid grid-cols-2 gap-6 flex-1">
               
               {/* Card 1 */}
               <div className="group bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:-translate-y-2">
                 <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                   <Code className="w-6 h-6 text-white" />
                 </div>
-                <h3 className="font-bold text-gray-900 mb-2">Full-Stack Dev</h3>
+                <h3 className="font-bold text-gray-900 mb-2">Web Solutions</h3>
                 <p className="text-sm text-gray-600">End-to-end web solutions</p>
               </div>
 
@@ -93,7 +99,7 @@ const Hero: React.FC = () => {
                 <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                   <Smartphone className="w-6 h-6 text-white" />
                 </div>
-                <h3 className="font-bold text-gray-900 mb-2">Mobile Apps</h3>
+                <h3 className="font-bold text-gray-900 mb-2">App Solutions</h3>
                 <p className="text-sm text-gray-600">iOS & Android native</p>
               </div>
 
@@ -115,6 +121,7 @@ const Hero: React.FC = () => {
                 <p className="text-sm text-gray-600">Enterprise-grade security</p>
               </div>
             </div>
+
 
             {/* Floating Element */}
             <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full opacity-20 blur-2xl animate-pulse"></div>
